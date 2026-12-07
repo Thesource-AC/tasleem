@@ -14317,9 +14317,6 @@ Error generating stack: ` + i.message + `
   function money(n) {
     return n >= 1e6 ? nf(+(n / 1e6).toFixed(2)) + " \u0645\u0644\u064A\u0648\u0646 \u062C.\u0645" : nf(n) + " \u062C.\u0645";
   }
-  function appr(n) {
-    return Math.round(n / 5e4) * 5e4;
-  }
   function byId(i) {
     return L.filter((x) => x.id === i)[0];
   }
@@ -14603,6 +14600,7 @@ Error generating stack: ` + i.message + `
       patchDeal
     };
   }
+  var SimNote = ({ style }) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", { className: "mu", style: { fontSize: 11, lineHeight: 1.6, marginTop: 6, ...style }, children: "\u0639\u064A\u0651\u0646\u0629 \u062A\u062C\u0631\u064A\u0628\u064A\u0629 \u2014 \u0627\u0644\u062A\u0648\u062B\u064A\u0642 \u0648\u0627\u0644\u0627\u062A\u0641\u0627\u0642\u064A\u0629 \u0648\u0627\u0644\u0636\u0645\u0627\u0646 \u0645\u062D\u0627\u0643\u0627\u0629 \u0645\u0634 \u062E\u062F\u0645\u0629 \u062D\u0642\u064A\u0642\u064A\u0629." });
   function Card({ x, a }) {
     const sv = a.saved.indexOf(x.id) > -1;
     const fr = fair(x);
@@ -14636,9 +14634,7 @@ Error generating stack: ` + i.message + `
             /* @__PURE__ */ (0, import_jsx_runtime.jsx)("h3", { children: x.t }),
             /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { className: "row g8 mu sm", style: { marginTop: 2 }, children: [
               /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Icon, { n: "pin", cls: "s" }),
-              x.city,
-              " - ",
-              x.d.split(" - ")[1]
+              x.city === x.d.split(" - ")[0] ? x.city : x.city + " - " + x.d.split(" - ")[0]
             ] }),
             /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { className: "met", children: [
               /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { children: [
@@ -14646,8 +14642,11 @@ Error generating stack: ` + i.message + `
                 /* @__PURE__ */ (0, import_jsx_runtime.jsx)("b", { children: money(x.price) })
               ] }),
               /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { children: [
-                /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { className: "mu sm", children: "\u0625\u064A\u0631\u0627\u062F \u0634\u0647\u0631\u064A \u062A\u0642\u0631\u064A\u0628\u064A" }),
-                /* @__PURE__ */ (0, import_jsx_runtime.jsx)("b", { children: money(appr(x.rev)) })
+                /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { className: "mu sm", children: "\u0627\u0644\u0645\u0633\u0627\u062D\u0629" }),
+                /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("b", { children: [
+                  nf(x.area),
+                  " \u0645\xB2"
+                ] })
               ] })
             ] }),
             /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { className: "row g8", style: { marginTop: 10, flexWrap: "wrap" }, children: [
@@ -14659,7 +14658,8 @@ Error generating stack: ` + i.message + `
                 /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Icon, { n: "scale", cls: "s" }),
                 SHORT[fr.s]
               ] })
-            ] })
+            ] }),
+            /* @__PURE__ */ (0, import_jsx_runtime.jsx)(SimNote, {})
           ] })
         ]
       }
@@ -14877,13 +14877,10 @@ Error generating stack: ` + i.message + `
       /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { className: "pad", style: { marginTop: 20 }, children: [
         /* @__PURE__ */ (0, import_jsx_runtime.jsx)("h2", { style: { marginBottom: 10 }, children: "\u0627\u0644\u0623\u0631\u0642\u0627\u0645 \u0627\u0644\u0623\u0633\u0627\u0633\u064A\u0629" }),
         /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { className: "fig", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { children: [
-            /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", { className: "mu sm", children: [
-              "\u0627\u0644\u0625\u064A\u0631\u0627\u062F \u0627\u0644\u0634\u0647\u0631\u064A",
-              sg ? "" : " (\u062A\u0642\u0631\u064A\u0628\u064A)"
-            ] }),
-            /* @__PURE__ */ (0, import_jsx_runtime.jsx)("b", { children: money(sg ? x.rev : appr(x.rev)) })
-          ] }),
+          sg ? /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { children: [
+            /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { className: "mu sm", children: "\u0627\u0644\u0625\u064A\u0631\u0627\u062F \u0627\u0644\u0634\u0647\u0631\u064A" }),
+            /* @__PURE__ */ (0, import_jsx_runtime.jsx)("b", { children: money(x.rev) })
+          ] }) : lockCell("\u0627\u0644\u0625\u064A\u0631\u0627\u062F \u0627\u0644\u0634\u0647\u0631\u064A", "\u0660\u0660\u0660\u066C\u0660\u0660\u0660 \u062C.\u0645"),
           sg ? /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [
             /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { children: [
               /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { className: "mu sm", children: "\u0635\u0627\u0641\u064A \u0627\u0644\u0631\u0628\u062D \u0627\u0644\u0634\u0647\u0631\u064A" }),
@@ -14904,21 +14901,27 @@ Error generating stack: ` + i.message + `
               " \u0645\xB2"
             ] })
           ] }),
-          /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { children: [
-            /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { className: "mu sm", children: "\u0639\u062F\u062F \u0627\u0644\u0639\u0627\u0645\u0644\u064A\u0646" }),
-            /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("b", { children: [
-              nf(x.staff),
-              " \u0639\u0627\u0645\u0644"
+          sg ? /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [
+            /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { children: [
+              /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { className: "mu sm", children: "\u0639\u062F\u062F \u0627\u0644\u0639\u0627\u0645\u0644\u064A\u0646" }),
+              /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("b", { children: [
+                nf(x.staff),
+                " \u0639\u0627\u0645\u0644"
+              ] })
+            ] }),
+            /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { children: [
+              /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { className: "mu sm", children: "\u0633\u0628\u0628 \u0627\u0644\u0628\u064A\u0639" }),
+              /* @__PURE__ */ (0, import_jsx_runtime.jsx)("b", { style: { fontSize: 14 }, children: x.why })
             ] })
-          ] }),
-          /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { children: [
-            /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { className: "mu sm", children: "\u0633\u0628\u0628 \u0627\u0644\u0628\u064A\u0639" }),
-            /* @__PURE__ */ (0, import_jsx_runtime.jsx)("b", { style: { fontSize: 14 }, children: x.why })
+          ] }) : /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [
+            lockCell("\u0639\u062F\u062F \u0627\u0644\u0639\u0627\u0645\u0644\u064A\u0646", "\u0660\u0660 \u0639\u0627\u0645\u0644"),
+            lockCell("\u0633\u0628\u0628 \u0627\u0644\u0628\u064A\u0639", "\u2022\u2022\u2022")
           ] })
         ] })
       ] }),
       /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { className: "pad", style: { marginTop: 20 }, children: [
         /* @__PURE__ */ (0, import_jsx_runtime.jsx)("h2", { style: { marginBottom: 6 }, children: "\u062A\u0642\u0631\u064A\u0631 \u0627\u0644\u062A\u0648\u062B\u064A\u0642" }),
+        /* @__PURE__ */ (0, import_jsx_runtime.jsx)(SimNote, { style: { marginTop: 0, marginBottom: 8 } }),
         /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", { className: "card", style: { padding: "4px 16px" }, children: [
           ["\u0647\u0648\u064A\u0629 \u0627\u0644\u0628\u0627\u0626\u0639 \u0648\u0645\u0644\u0643\u064A\u062A\u0647 \u0644\u0644\u0646\u0634\u0627\u0637", "\u0628\u0637\u0627\u0642\u0629 \u0627\u0644\u0631\u0642\u0645 \u0627\u0644\u0642\u0648\u0645\u064A \u0645\u0637\u0627\u0628\u0642\u0629 \u0644\u0644\u0633\u062C\u0644 \u0627\u0644\u062A\u062C\u0627\u0631\u064A \u0628\u0627\u0633\u0645 \u0627\u0644\u0645\u0627\u0644\u0643"],
           ["\u0627\u0644\u0633\u062C\u0644 \u0627\u0644\u062A\u062C\u0627\u0631\u064A \u0648\u0627\u0644\u0631\u062E\u0635\u0629", "\u0627\u062A\u0637\u0627\u0628\u0642\u0648\u0627 \u0645\u0639 \u0627\u0644\u062C\u0647\u0629 \u0627\u0644\u0645\u0635\u062F\u0631\u0629 \u0648\u062A\u0627\u0631\u064A\u062E \u0627\u0644\u062A\u062C\u062F\u064A\u062F \u0633\u0627\u0631\u064A"],
@@ -14933,8 +14936,14 @@ Error generating stack: ` + i.message + `
         ] }, v[0])) })
       ] }),
       /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { className: "pad", style: { marginTop: 20 }, children: [
-        /* @__PURE__ */ (0, import_jsx_runtime.jsx)("h2", { style: { marginBottom: 6 }, children: "\u0639\u0646 \u0627\u0644\u0645\u0634\u0631\u0648\u0639" }),
-        /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", { className: "mu", children: x.desc })
+        /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { className: "row sp", style: { marginBottom: 6 }, children: [
+          /* @__PURE__ */ (0, import_jsx_runtime.jsx)("h2", { children: "\u0639\u0646 \u0627\u0644\u0645\u0634\u0631\u0648\u0639" }),
+          sg ? null : /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", { className: "vb n", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Icon, { n: "lock", cls: "s" }),
+            "\u0628\u0639\u062F \u0627\u0644\u0627\u062A\u0641\u0627\u0642\u064A\u0629"
+          ] })
+        ] }),
+        sg ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", { className: "mu", children: x.desc }) : /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", { className: "card", style: { padding: 16 }, children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", { className: "mu sm", children: "\u0648\u0635\u0641 \u0627\u0644\u0645\u0634\u0631\u0648\u0639 \u0645\u0646 \u0635\u0627\u062D\u0628 \u0627\u0644\u0646\u0634\u0627\u0637 \u2014 \u0628\u064A\u0638\u0647\u0631 \u0628\u0639\u062F \u062A\u0648\u0642\u064A\u0639 \u0627\u062A\u0641\u0627\u0642\u064A\u0629 \u0627\u0644\u0633\u0631\u064A\u0629 \u0632\u064A \u0628\u0627\u0642\u064A \u0627\u0644\u062A\u0641\u0627\u0635\u064A\u0644." }) })
       ] }),
       /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { className: "pad", style: { marginTop: 22 }, children: [
         /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { className: "row sp", children: [
@@ -15389,7 +15398,7 @@ Error generating stack: ` + i.message + `
         /* @__PURE__ */ (0, import_jsx_runtime.jsx)("br", {}),
         "4. \u0623\u064A \u0645\u062E\u0627\u0644\u0641\u0629 \u062A\u0639\u0631\u0651\u0636\u0646\u064A \u0644\u0644\u0645\u0633\u0627\u0621\u0644\u0629 \u0627\u0644\u0642\u0627\u0646\u0648\u0646\u064A\u0629."
       ] }),
-      /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", { className: "mu sm", style: { marginTop: 10 }, children: "\u0628\u0639\u062F \u0627\u0644\u062A\u0648\u0642\u064A\u0639 \u0628\u064A\u062A\u0641\u062A\u062D \u0644\u0643: \u0635\u0627\u0641\u064A \u0627\u0644\u0631\u0628\u062D \u0648\u0627\u0644\u0625\u064A\u062C\u0627\u0631\u060C \u0627\u0644\u0633\u0639\u0631 \u0627\u0644\u0639\u0627\u062F\u0644 \u0628\u0627\u0644\u062A\u0641\u0635\u064A\u0644\u060C \u0627\u0644\u0639\u0646\u0648\u0627\u0646\u060C \u0648\u0627\u0644\u0645\u0633\u062A\u0646\u062F\u0627\u062A \u0627\u0644\u0623\u0631\u0628\u0639\u0629." }),
+      /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", { className: "mu sm", style: { marginTop: 10 }, children: "\u0628\u0639\u062F \u0627\u0644\u062A\u0648\u0642\u064A\u0639 \u0628\u064A\u062A\u0641\u062A\u062D \u0644\u0643: \u0627\u0644\u0625\u064A\u0631\u0627\u062F \u0648\u0635\u0627\u0641\u064A \u0627\u0644\u0631\u0628\u062D \u0648\u0627\u0644\u0625\u064A\u062C\u0627\u0631\u060C \u0627\u0644\u0633\u0639\u0631 \u0627\u0644\u0639\u0627\u062F\u0644 \u0628\u0627\u0644\u062A\u0641\u0635\u064A\u0644\u060C \u0627\u0644\u0639\u0646\u0648\u0627\u0646\u060C \u0639\u062F\u062F \u0627\u0644\u0639\u0627\u0645\u0644\u064A\u0646\u060C \u0633\u0628\u0628 \u0627\u0644\u0628\u064A\u0639\u060C \u0648\u0627\u0644\u0645\u0633\u062A\u0646\u062F\u0627\u062A \u0627\u0644\u0623\u0631\u0628\u0639\u0629." }),
       /* @__PURE__ */ (0, import_jsx_runtime.jsx)("label", { className: "lbl", children: "\u0627\u0643\u062A\u0628 \u0627\u0633\u0645\u0643 \u0627\u0644\u0643\u0627\u0645\u0644 \u0644\u0644\u062A\u0648\u0642\u064A\u0639" }),
       /* @__PURE__ */ (0, import_jsx_runtime.jsx)("input", { className: "fld", placeholder: "\u0627\u0644\u0627\u0633\u0645 \u0627\u0644\u062B\u0644\u0627\u062B\u064A", value: a.ndaName, onChange: (e6) => a.setNdaName(e6.target.value) }),
       /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", { className: "ck " + (a.ndaCk ? "on" : ""), style: { marginTop: 14 }, onClick: () => a.setNdaCk(!a.ndaCk), children: [

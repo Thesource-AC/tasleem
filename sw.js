@@ -1,5 +1,5 @@
 // Cache-first shell so the app opens offline and Chrome/Safari see it as installable.
-const CACHE = 'tasleem-shell-v1';
+const CACHE = 'tasleem-shell-v3';
 const SHELL = [
     './',
     './index.html',
